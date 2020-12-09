@@ -23,10 +23,19 @@
 * Modify the group to add nagios: ` usermod -a -G nagcmd nagios `
 * And modify the group to add apache: ` usermod -a -G nagcmd apache `
 
-#### Download and install Nagios
-We will install the Nagios file to our temp directory: ` cd /tmp `
-Download Nagios: ` wget https://assets.nagios.com/downloads/nagioscore/releases/nagios-4.1.1.tar.gz `
-And the accompanying assets: ` wget http://www.nagios-plugins.org/download/nagios-plugins-2.1.1.tar.gz `
-Extract the program: ` tar zxf nagios-4.1.1.tar.gz `
-And extract the assets: ` tar zxf nagios-plugins-2.1.1.tar.gz `
+#### Download and Compile Nagios
+* We will install the Nagios file to our temp directory: ` cd /tmp `
+* Download Nagios: ` wget https://assets.nagios.com/downloads/nagioscore/releases/nagios-4.1.1.tar.gz `
+* And the accompanying assets: ` wget http://www.nagios-plugins.org/download/nagios-plugins-2.1.1.tar.gz `
+* Extract the program: ` tar zxf nagios-4.1.1.tar.gz `
+* And extract the assets: ` tar zxf nagios-plugins-2.1.1.tar.gz `
 * Navigate to the new Nagios directory: ` cd nagios-4.1.1 `
+` ./configure --with-command-group=nagcmd
+` make all `
+` make install `
+` make install-init `
+` make install-config `
+` make install-commandmode `
+` make install-webconf `
+
+
