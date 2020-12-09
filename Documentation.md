@@ -11,4 +11,6 @@
 # Installation Process
 ### nagios-colin
 #### Disable SELinux 
-* 
+* We will need to stop enforcing SELinux: ` setenforce 0 `
+* And modify the config file: `vim /etc/selinux/config `
+  * Change the line ` enforcing ` to ` disabled `
