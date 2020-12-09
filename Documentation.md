@@ -49,7 +49,7 @@
   * ` make install `
 
 #### Start Nagios
-* Configure your local firewall to allow http traffic: ` firewall-cmd --zone=public --add-port=80/tcp --permanent `
+* Configure your local firewall to allow http traffic: ` firewall-cmd --add-port=80/tcp --permanent `
 * Then reload the firewall: ` firewall-cmd --reload `
 * Now start http for Nagios's web GUI: ` systemctl start httpd `
 * Then Start Nagios: ` systemctl start nagios `
