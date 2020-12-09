@@ -10,7 +10,7 @@
 * Storage: 2, 16gb Disks
 > System used to host Nagios service, originally used as a certificate authority, but usage changed for this project.
 # Installation Process
-### System- **nagios-colin**
+### System: **nagios-colin**
 #### Disable SELinux 
 * We will need to stop enforcing SELinux: ` setenforce 0 `
 * And modify the config file: `vim /etc/selinux/config `
