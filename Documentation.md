@@ -9,4 +9,6 @@
 * Storage: 2, 16gb Disks
 > System used to host Nagios service, originally used as a certificate authority, but usage changed for this project.
 # Installation Process
-### ca01
+### nagios-colin
+#### Disable SELinux 
+* 
