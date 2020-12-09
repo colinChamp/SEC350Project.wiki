@@ -4,6 +4,7 @@
 * Hostname: nagios-colin
 * Operating System: centOS 7 (64-bit)
 * Network: LAN
+* IP Address: 172.16.150.14
 * RAM: 2gb
 * Processors 1
 * Storage: 2, 16gb Disks
@@ -30,12 +31,29 @@
 * Extract the program: ` tar zxf nagios-4.1.1.tar.gz `
 * And extract the assets: ` tar zxf nagios-plugins-2.1.1.tar.gz `
 * Navigate to the new Nagios directory: ` cd nagios-4.1.1 `
-` ./configure --with-command-group=nagcmd
-` make all `
-` make install `
-` make install-init `
-` make install-config `
-` make install-commandmode `
-` make install-webconf `
+* Compile Nagios using the newly created group: ` ./configure --with-command-group=nagcmd `
+  * ` make all `
+  * ` make install `
+  * ` make install-init `
+  * ` make install-config `
+  * ` make install-commandmode `
+  * ` make install-webconf `
+
+#### Create a password for the web GUI admin
+* You will be prompted to create a password for the nagiosadmin: ` htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin `
+
+#### Compile the Nagios Plugins
+* Navigate to the Nagios plugins in the temp directory: ` cd /tmp/nagios-plugins-2.1.1 `
+* And compile the plugins using the nagios user and group: `./configure --with-nagios-user=nagios --with-nagios-group=nagios --with-openssl `
+  * ` make all `
+  * ` make install `
+
+#### Start Nagios
+* Configure your local firewall to allow http traffic: ` firewall-cmd --zone=public --add-port=80/tcp --permanent `
+* Then reload the firewall: ` firewall-cmd --reload `
+* Now start http for Nagios's web GUI: ` systemctl start httpd `
+* Then Start Nagios: ` systemctl start nagios `
+
+ 
 
 
