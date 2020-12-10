@@ -1,4 +1,4 @@
-# Velcoiraptor
+# Nagios
 SEC-350 Final Project Objectives
 
 ### [[ Documentation ]]
