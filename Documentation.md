@@ -53,7 +53,7 @@
 * Then reload the firewall: ` firewall-cmd --reload `
 * Additionally edit `/etc/httpd/conf/httpd.conf` changing `Listen 80` to `Listen 0.0.0.0:80` this forces use of ipv4
 * Now start http for Nagios's web GUI: ` systemctl start httpd `  
-* Then Start Nagios: ` systemctl start nagios `
+* Then Start Nagios: `service nagios start` After doing this it will be usable with systemctl
 
 # Creating a custom config
 #### Creating the file
