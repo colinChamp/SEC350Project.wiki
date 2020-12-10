@@ -51,8 +51,8 @@
 #### Start Nagios
 * Configure your local firewall to allow http traffic: ` firewall-cmd --add-port=80/tcp --permanent `
 * Then reload the firewall: ` firewall-cmd --reload `
-* Now start http for Nagios's web GUI: ` systemctl start httpd `
-* Additionally edit `/etc/httpd/conf/httpd.conf` changing `Listen 80` to `Listen 0.0.0.0:80` this forces use of ipv4  
+* Additionally edit `/etc/httpd/conf/httpd.conf` changing `Listen 80` to `Listen 0.0.0.0:80` this forces use of ipv4
+* Now start http for Nagios's web GUI: ` systemctl start httpd `  
 * Then Start Nagios: ` systemctl start nagios `
 
 # Creating a custom config
