@@ -55,6 +55,66 @@
 * Additionally edit `/etc/httpd/conf/httpd.conf` changing `Listen 80` to `Listen 0.0.0.0:80` this forces use of ipv4  
 * Then Start Nagios: ` systemctl start nagios `
 
- 
+# Creating a custom config
+* All custom config files need to be located in `/usr/local/nagios/etc/objects/`
+* First create a file with the name of the client for example `web01-colin.cfg`
+* This file first needs to define the host, here is an example
+```
+define host{
+        use                     linux-server
+        host_name               web01-colin
+        alias                   Web Server
+        address                 172.16.50.5
+        }
+```
+* The `use` value exists to tell nagios what premade template fits this host, in this case we chose linux-server as web01 is running CentOS 7
+* `host_name` is the hostname of the client machine
+* `alias` is what the "normal" name is
+* `address` is the IP of the client
+* Next lets create the service to check if the host is up using icmp
+* The code block is here
+```
+define service{
+        use                             generic-service
+        host_name                       web01-colin
+        service_description             PING
+	check_command			check_ping!100.0,20%!500.0,60%
+        }
+```
+* `use` declares this service as a "generic-service" which is a premade nagios template
+* `service_description` is the name that will appear in the web gui
+* `check_command` issues what command to run from command.cfg in this case check_ping should be already present by default  
+  * `!100.0,20%` means a warning level warning will be issued if the ping takes longer than 100ms or 20% packet loss  
+  * `!500.0,60%` means a critical level warning will be issued if the ping takes longer than 500ms or 60% packet loss  
+  * These can values can be changed to be anything you want  
+* Edit `/usr/local/nagios/etc/nagios.cfg` and add the line `cfg_file=/usr/local/nagios/etc/objects/web01-colin.cfg`  
+  * This will tell the nagios server to use this custom config file
+* Now before restarting nagios run `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`  
+  * This will output a "pre-flight check" that will tell you if anything has errors and where they are
+* Provided everything is a-okay run `systemctl restart nagios`
 
-
+# Allowing remote monitoring
+* Create a user named nagios on the client to be monitored
+* Create an ssh key pair with the nagios user using `ssh-keygen` DO NOT PASSWORD PROTECT
+* Copy to the nagios server using `ssh-copy-id -i /home/nagios.ssh/id_rsa.pub nagios@172.16.150.14`
+* Repeat this process on the nagios server, copying to the client
+* Create a folder named plguins on the client `/home/nagios/plugins`
+* Copy nagios plugins from the server located in `/usr/local/nagios/libexec/` to the created `/home/nagios/plugins` folder
+* Edit `/usr/local/nagios/etc/objects/command.cfg` with to monitor cpu usage on the remote host 
+```
+define command{
+	command_name	check_remote_load
+	command_line	$USER1$/check_by_ssh -H $HOSTADDRESS$ -C "/home/nagios/plugins/check_load -w $ARG1$ -c $ARG2$"
+	}
+```
+* Add the following code to your hosts .cfg file
+```
+define service{
+	use				generic-service
+	host_name			web01-colin
+	service_description		CPU Load
+	check_command			check_remote_load!0.5!1.0
+	}
+```
+* Finally confirm it works with `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
+* Provided that returns no errors simply `systemctl restart nagios`
