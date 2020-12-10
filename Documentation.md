@@ -56,6 +56,7 @@
 * Then Start Nagios: ` systemctl start nagios `
 
 # Creating a custom config
+#### Creating the file
 * All custom config files need to be located in `/usr/local/nagios/etc/objects/`
 * First create a file with the name of the client for example `web01-colin.cfg`
 * This file first needs to define the host, here is an example
@@ -87,6 +88,7 @@ define service{
   * `!100.0,20%` means a warning level warning will be issued if the ping takes longer than 100ms or 20% packet loss  
   * `!500.0,60%` means a critical level warning will be issued if the ping takes longer than 500ms or 60% packet loss  
   * These can values can be changed to be anything you want  
+#### Applying the config
 * Edit `/usr/local/nagios/etc/nagios.cfg` and add the line `cfg_file=/usr/local/nagios/etc/objects/web01-colin.cfg`  
   * This will tell the nagios server to use this custom config file
 * Now before restarting nagios run `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`  
@@ -94,12 +96,14 @@ define service{
 * Provided everything is a-okay run `systemctl restart nagios`
 
 # Allowing remote monitoring
+#### SSH and plugin setup
 * Create a user named nagios on the client to be monitored
 * Create an ssh key pair with the nagios user using `ssh-keygen` DO NOT PASSWORD PROTECT
 * Copy to the nagios server using `ssh-copy-id -i /home/nagios.ssh/id_rsa.pub nagios@172.16.150.14`
 * Repeat this process on the nagios server, copying to the client
 * Create a folder named plguins on the client `/home/nagios/plugins`
 * Copy nagios plugins from the server located in `/usr/local/nagios/libexec/` to the created `/home/nagios/plugins` folder
+#### Editing the configs
 * Edit `/usr/local/nagios/etc/objects/command.cfg` with to monitor cpu usage on the remote host 
 ```
 define command{
