@@ -122,3 +122,35 @@ define service{
 ```
 * Finally confirm it works with `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`
 * Provided that returns no errors simply `systemctl restart nagios`
+
+# Nagios on Windows Servers
+#### Installing NSClient++
+* For nagios to interact with windows servers a user agent needs to be installed.
+* The one that is suggested is NSClient++ a client originally built for nagios
+* Download the msi to your windows server from [https://www.nsclient.org/download/](https://www.nsclient.org/download/)
+* Run the msi installer once downloaded changing a few options
+  * Change Allowed hosts to the nagios servers IP address
+  * Change Password to be blank
+  * Check Enable nsclient server (check_nt)
+* From there install with defaults
+#### Configuring NSClient++
+* Next we need to configure NSClient to run the commands we want
+* The file should be located in `C:/Program Files/NSClient++/nsclient.ini`
+* Under the `[/modules]` tag there should be two options we need to change
+  * Set `CheckDisk = enabled`
+  * Set `CheckSystem = enabled`
+* Finally in the Services program restart NSClient++ service to apply these changes
+#### Setting up windows.cfg
+* Next we will be editing the `windows.cfg` 
+* In the `define user{` section edit the following
+  * `host_name` to `srv01-colin` or similiar
+  * `alias` to `Windows Server` or whatever is preferred
+  * `address` to the servers address in this case `172.16.200.5`
+* Next in all of the `define service{` sections change the `host_name` to what we set before
+* Save the document and edit the main nagios.cfg file
+* There should be a line that says `#cgi_file=/usr/local/nagios/etc/objects/windows.cfg` uncomment it by removing the `#` sign
+* As always run `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg` to check for errors
+* If there are no errors then `systemctl restart nagios`
+#### Firewall config
+* In the case of our install nagios traffic is crossing the mgmt firewall
+* By default communication will be blocked, to fix this add port 12489 on tcp_udp both ways
