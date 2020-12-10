@@ -55,6 +55,11 @@
 * Now start http for Nagios's web GUI: ` systemctl start httpd `  
 * Then Start Nagios: `service nagios start` After doing this it will be usable with systemctl
 
+#### Connect to the Nagios Web Interface
+* If Nagios started properly you should now be able to connect to the interface at: ` 172.16.150.14/nagios `
+* You will receive a popup to login, this will be to your nagios admin account you assigned a password to previously: Username ` nagiosadmin ` Password 
+` previously created ` 
+
 # Creating a custom config
 #### Creating the file
 * All custom config files need to be located in `/usr/local/nagios/etc/objects/`
