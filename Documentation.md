@@ -135,6 +135,8 @@ define service{
 * The one that is suggested is NSClient++ a client originally built for nagios
 * Download the msi to your windows server from [https://www.nsclient.org/download/](https://www.nsclient.org/download/)
 * Run the msi installer once downloaded changing a few options
+  * Keep as generic install
+  * Pick typical install
   * Change Allowed hosts to the nagios servers IP address
   * Change Password to be blank
   * Check Enable nsclient server (check_nt)
