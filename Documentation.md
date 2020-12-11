@@ -103,7 +103,7 @@ define service{
 
 # Allowing remote monitoring
 #### SSH and plugin setup
-* Create a user named nagios on the client to be monitored
+* Create a user named nagios on the client to be monitored, this user should have a password
 * Create an ssh key pair with the nagios user using `ssh-keygen` DO NOT PASSWORD PROTECT
 * Copy to the nagios server using `ssh-copy-id -i /home/nagios/.ssh/id_rsa.pub nagios@172.16.150.14`
 * Repeat this process on the nagios server, copying to the client
