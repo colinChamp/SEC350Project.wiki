@@ -107,7 +107,7 @@ define service{
 * Create an ssh key pair with the nagios user using `ssh-keygen` DO NOT PASSWORD PROTECT
 * Copy to the nagios server using `ssh-copy-id -i /home/nagios/.ssh/id_rsa.pub nagios@172.16.150.14`
 * Repeat this process on the nagios server, copying to the client
-* Create a folder named plguins on the client `/home/nagios/plugins`
+* Create a folder named plugins on the client `/home/nagios/plugins`
 * Copy nagios plugins from the server located in `/usr/local/nagios/libexec/` to the created `/home/nagios/plugins` folder
 #### Editing the configs
 * Edit `/usr/local/nagios/etc/objects/command.cfg` with to monitor cpu usage on the remote host 
