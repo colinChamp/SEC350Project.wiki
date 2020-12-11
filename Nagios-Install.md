@@ -1,4 +1,4 @@
-# Installation Process
+# Nagios Installation Process
 #### System: [Nagios](https://github.com/colinChamp/SEC350Project/wiki/Network-Environment#nagios-host)
 #### Disable SELinux 
 * We will need to stop enforcing SELinux: ` setenforce 0 `
