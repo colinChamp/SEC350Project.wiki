@@ -9,10 +9,16 @@ This will allow us to monitor the operational status of all of our connected cli
 ***
 ## [[ Network Environment ]]
 > Breakdown of our network configurations.
+
+### [[ Nagios Install ]]
+> Nagios installation on the CentOS 7 system that used to be used as our certificate authority.
+
+### [[ Monitoring with Nagios ]]
+
 ### [[ Demonstration ]]
 ### [[ Documentation ]]
 The process we took to implement Nagios and start monitoring resource usage.
-### [[ Nagios Install ]]
+
 
 ## Resources
 [Link](https://github.com/colinChamp/SEC350Project/wiki/Resources)
