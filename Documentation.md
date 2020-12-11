@@ -104,7 +104,7 @@ define service{
 #### SSH and plugin setup
 * Create a user named nagios on the client to be monitored
 * Create an ssh key pair with the nagios user using `ssh-keygen` DO NOT PASSWORD PROTECT
-* Copy to the nagios server using `ssh-copy-id -i /home/nagios.ssh/id_rsa.pub nagios@172.16.150.14`
+* Copy to the nagios server using `ssh-copy-id -i /home/nagios/.ssh/id_rsa.pub nagios@172.16.150.14`
 * Repeat this process on the nagios server, copying to the client
 * Create a folder named plguins on the client `/home/nagios/plugins`
 * Copy nagios plugins from the server located in `/usr/local/nagios/libexec/` to the created `/home/nagios/plugins` folder
