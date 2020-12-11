@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/47866693/101946969-b8c97400-3bbd-11eb-80be-840870c3b229.png)
+
 # Network Index
 | Name |  Network |
 | -- | -- |
@@ -11,7 +11,11 @@
 | [Nagios Host](#nagios-host) | MGMT  |
 | [Zeek](#zeek) |  DMZ and MGMT |
 |   |   |
+
+![image](https://user-images.githubusercontent.com/47866693/101946969-b8c97400-3bbd-11eb-80be-840870c3b229.png)
+
 ## Systems
+
 ### Edge Firewall
 * **Hostname:** edge01-(yourname)
 * **Operating System:** Debian GNU/Linux 10 (64-bit)
