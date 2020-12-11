@@ -17,7 +17,7 @@ This will allow us to monitor the operational status of all of our connected cli
 
 ### [[ Demonstration ]]
 ### [[ Documentation ]]
-The process we took to implement Nagios and start monitoring resource usage.
+
 
 
 ## Resources
