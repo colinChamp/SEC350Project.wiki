@@ -1,7 +1,11 @@
+To begin monitoring clients with Nagios config files need to be created for each client. 
+For this example we will start monitoring our webserver in the DMZ segment of our network.
+
 # Creating a custom config
+### System: [Nagios](https://github.com/colinChamp/SEC350Project/wiki/Network-Environment#nagios-host)
 #### Creating the file
 * All custom config files need to be located in `/usr/local/nagios/etc/objects/`
-* First create a file with the name of the client for example `web01-colin.cfg`
+* First, create a file with the name of the client: ` vim web01-colin.cfg `
 * This file first needs to define the host, here is an example
 ```
 define host{
@@ -31,14 +35,19 @@ define service{
   * `!100.0,20%` means a warning level warning will be issued if the ping takes longer than 100ms or 20% packet loss  
   * `!500.0,60%` means a critical level warning will be issued if the ping takes longer than 500ms or 60% packet loss  
   * These can values can be changed to be anything you want  
+
 #### Applying the config
-* Edit `/usr/local/nagios/etc/nagios.cfg` and add the line `cfg_file=/usr/local/nagios/etc/objects/web01-colin.cfg`  
-  * This will tell the nagios server to use this custom config file
+* Edit `/usr/local/nagios/etc/nagios.cfg` and add the line `cfg_file=/usr/local/nagios/etc/objects/web01-colin.cfg`
+![image](https://user-images.githubusercontent.com/47866693/101990943-58970880-3c77-11eb-8dfc-1acc0a163c09.png)  
+  * This will tell the nagios server to use the custom config file to monitor web01
 * Now before restarting nagios run `/usr/local/nagios/bin/nagios -v /usr/local/nagios/etc/nagios.cfg`  
   * This will output a "pre-flight check" that will tell you if anything has errors and where they are
 * Provided everything is a-okay run `systemctl restart nagios`
 
 # Allowing remote monitoring
+### System: [Nagios](https://github.com/colinChamp/SEC350Project/wiki/Network-Environment#web-server)
+Currently, Nagios is only monitoring via icmp packets, in order to increase the capabilities of what we can monitor we can create an ssh connection between the Nagios host and the clients we want to monitor.
+
 #### SSH and plugin setup
 * Create a user named nagios on the client to be monitored, this user should have a password
 * Create an ssh key pair with the nagios user using `ssh-keygen` DO NOT PASSWORD PROTECT
