@@ -1,5 +1,6 @@
 # Nagios Installation Process
 #### System: [Nagios](https://github.com/colinChamp/SEC350Project/wiki/Network-Environment#nagios-host)
+This system was previously used as a certificate authority for our environments.
 #### Disable SELinux 
 * We will need to stop enforcing SELinux: ` setenforce 0 `
 * And modify the config file: `vim /etc/selinux/config `
@@ -50,3 +51,4 @@
 * You will receive a popup to login, this will be to your nagios admin account you assigned a password to previously: Username ` nagiosadmin ` Password 
 ` previously created ` 
 
+![image](https://user-images.githubusercontent.com/47866693/101989421-2d5beb80-3c6e-11eb-91e1-ce7f16a01620.png)
