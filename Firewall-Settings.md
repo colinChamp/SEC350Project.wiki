@@ -35,7 +35,11 @@
 |   |                           | 10 | Allow SSH from VPN |
 |   |                           | 15 | Allow VPN to connect to Splunk interface |
 |   |                           | 20 | Allow VPN to collect DNS records |
-|   |                           |    |  |
+|   | [VPN-to-DMZ](#vpn-to-dmz) |    |  |
+|   |                           | 10 | Allow ssh to DMZ |
+|   |                           | 15 | Allow the VPN zone to connect to the webserver in the DMZ |
+|   | [DMZ-to-VPN](#dmz-to-vpn) |    |  |
+|   |                           |  1 | Allow established connections |
 | [Management Firewall](Systems#management-firewall) |   |   |  |
 |   | [MGMT-to-LAN](#mgmt-to-lan)  |    |  |
 |   |                              |  1 | Allow established connections |
@@ -73,6 +77,7 @@ set firewall name WAN-to-LAN rule 1 state established enable
 Allow rw01 to establish an RDP connection to srv01
 ```
 set firewall name WAN-to-LAN rule 25 action accept
+set firewall name WAN-to-LAN rule 25 description "Allow rw01 to establish an RDP connection to srv01"
 set firewall name WAN-to-LAN rule 25 destination address 172.16.150.5
 set firewall name WAN-to-LAN rule 25 destination port 3389
 set firewall name WAN-to-LAN rule 25 protocol tcp
@@ -89,12 +94,15 @@ enable-default-log  <br>
 Allow all
 ```
 set firewall name LAN-to-WAN rule 2 action accept
-set firewall name LAN-to-WAN rule 2 description "allows all traffic from the LAN to the WAN"
+set firewall name LAN-to-WAN rule 2 description "Allow all traffic from the LAN to the WAN"
 ```
 
 ***
 
 #### WAN-to-DMZ
+Default-action drop <br>
+enable-default-log  <br>
+
 **Rule 1**
 Allow established connections
 ```
@@ -107,7 +115,10 @@ set firewall name WAN-to-DMZ rule 1 state established enable
 Allow WAN to access web01 via HTTP
 ```
 set firewall name WAN-to-DMZ rule 10 action accept
-set firewall name WAN-to-DMZ rule 10
+set firewall name WAN-to-DMZ rule 10 description "Allow WAN to access web01 via HTTP"
+set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.5
+set firewall name WAN-to-DMZ rule 10 destination port 80
+set firewall name WAN-to-DMZ rule 10 protocol tcp
 ```
 
 ***
@@ -125,19 +136,29 @@ set firewall name DMZ-to-WAN rule 1 state established enable
 **Rule 10**
 Allow web01 to connect to Champlain.edu
 ```
-set firewall name DMZ-to-WAN rule 10
+set firewall name DMZ-to-WAN rule 10 action accept
+set firewall name DMZ-to-WAN rule 10 description "Allow web01 to connect to Champlain.edu
+set firewall name DMZ-to-WAN rule 10 destination address 208.115.107.132
+set firewall name DMZ-to-WAN rule 10 destination port 80
+set firewall name DMZ-to-WAN rule 10 protocol tcp
 ```
 
 **Rule 15**
 Allow web01 to update NTP
 ```
-set firewall name DMZ-to-WAN rule 15
+set firewall name DMZ-to-WAN rule 15 action accept
+set firewall name DMZ-to-WAN rule 15 description "Allow Web01 to update NTP"
+set firewall name DMZ-to-WAN rule 15 destination port 123 
+set firewall name DMZ-to-WAN rule 15 protocol udp
+set firewall name DMZ-to-WAN rule 15 source address 172.16.50.5
 ```
 
 **Rule 20**
 Allow outbound traffic from Zeek
 ```
-set firewall name DMZ-to-WAN rule 20
+set firewall name DMZ-to-WAN rule 20 action accept
+set firewall name DMZ-to-WAN rule 20 description "Allow outbound traffic from Zeek"
+set firewall name DMZ-to-WAN rule 20 source address 172.16.50.4
 ```
 ***
 
@@ -205,18 +226,51 @@ set firewall name LAN-to-DMZ rule 1 state established enable
 
 **Rule 10**
 Allow srv01 to ssh to DMZ
+```
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 description "Allow srv01 to ssh to DMZ"
+set firewall name LAN-to-DMZ rule 10 destination port 22
+set firewall name LAN-to-DMZ rule 10 protocol 22
+set firewall name LAN-to-DMZ rule 10 source address 172.16.150.5
+```
 
 **Rule 11**
 Allow ssh sessions from MGMT
+```
+set firewall name LAN-to-DMZ rule 11 action accept
+set firewall name LAN-to-DMZ rule 11 destination port 22
+set firewall name LAN-to-DMZ rule 11 protocol tcp
+set firewall name LAN-to-DMZ rule 11 source address 172.16.150.3
+```
 
 **Rule 15**
 Allow LAN to Connect to HTTP on DMZ
+```
+set firewall name LAN-to-DMZ rule 15 action accept
+set firewall name LAN-to-DMZ rule 15 description "Allow LAN to connect to HTTP on Web01"
+set firewall name LAN-to-DMZ rule 15 destination port 80
+set firewall name LAN-to-DMZ rule 15 destination address 172.16.50.5
+set firewall name LAN-to-DMZ rule 15 protocol tcp
+```
 
 **Rule 16**
 Allow LAN to Connect to HTTPS on DMZ
+```
+set firewall name LAN-to-DMZ rule 15 action accept
+set firewall name LAN-to-DMZ rule 15 description "Allow LAN to connect to HTTPS on Web01"
+set firewall name LAN-to-DMZ rule 15 destination port 443
+set firewall name LAN-to-DMZ rule 15 destination address 172.16.50.5
+set firewall name LAN-to-DMZ rule 15 protocol tcp
+```
 
 **Rule 20**
 Allow ICMP pings to DMZ
+```
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 description "Allow ICMP pings to DMZ"
+set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.0/29
+set firewall name LAN-to-DMZ rule 20 protocol icmp
+```
 
 ***
 
@@ -240,12 +294,26 @@ enable-default-log  <br>
 
 **Rule 10**
 Allow SSH from VPN
+```
+set firewall name VPN-to-LAN rule 10 action accept
+set firewall name VPN-to-LAN rule 10 description "Allow ssh from VPN"
+set firewall name VPN-to-LAN rule 10 destination port 22
+set firewall name VPN-to-LAN rule 10 protocol tcp
+```
 
 **Rule 15**
 Allow VPN to connect to Splunk interface
+set firewall name VPN-to-LAN rule 15 action accept
+set firewall name VPN-to-LAN rule 15 description "Allow ssh to connect to the splunk port"
+set firewall name VPN-to-LAN rule 15 destination port 8000
+set firewall name VPN-to-LAN rule 15 protocol tcp
 
 **Rule 20**
 Allow VPN to collect DNS records
+set firewall name VPN-to-LAN rule 20 action accept
+set firewall name VPN-to-LAN rule 20 description "Allow VPN to collect DNS records"
+set firewall name VPN-to-LAN rule 20 destination port 53
+set firewall name VPN-to-LAN rule 20 protocol udp
 
 ***
 
