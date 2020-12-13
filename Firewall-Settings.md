@@ -1,26 +1,27 @@
 ## Firewall Rules
 | System |  Firewall | Rule Number | Description |
 | -- | -- | -- | -- |
-| [Edge Firewall](Systems#edge-firewall) | [WAN-to-LAN](#wan-to-lan)  |  1 | Allow established connections |
-|   |   | 25 | Allow rw01 to establish an RDP connection to srv01 |
-|   | [LAN-to-WAN] |   |  |
-|   |   |   |  |
-|   | [WAN-to-DMZ] |   |  |
-|   |   |   |  |
-|   | [DMZ-to-WAN] |   |  |
-|   |   |   |  |
-|   | [DMZ-to-LAN](#dmz-to-lan)  |  1 | Allow established connections |
-|   |   |   |  |
-|   | [LAN-to-DMZ] |   |  |
-|   |   |   |  |
-|   | [LAN-to-VPN] |   |  |
-|   |   |   |  |
-|   | [VPN-to-LAN]  |   |  |
-|   |   |   |  |
+| [Edge Firewall](Systems#edge-firewall) |  |  |
+|   | [WAN-to-LAN](#wan-to-lan) | 1 | Allow established connections |
+|   |                           | 25 | Allow rw01 to establish an RDP connection to srv01 |
+|   | [LAN-to-WAN](#lan-to-wan) |   |  |
+|   |                           |   |  |
+|   | [WAN-to-DMZ](#wan-to-dmz) |   |  |
+|   |                           |   |  |
+|   | [DMZ-to-WAN](#dmz-to-wan) |   |  |
+|   |                           |   |  |
+|   | [DMZ-to-LAN](#dmz-to-lan) | 1 | Allow established connections |
+|   |                           |   |  |
+|   | [LAN-to-DMZ](#lan-to-dmz) |   |  |
+|   |                           |   |  |
+|   | [LAN-to-VPN](#lan-to-vpn) |   |  |
+|   |                           |   |  |
+|   | [VPN-to-LAN](#vpn-to-lan) |   |  |
+|   |                           |   |  |
 | [Management Firewall](Systems#management-firewall) |   |   |  |
-|   | [LAN-to-MGMT]  |   |  |
+|   | [LAN-to-MGMT](#lan-to-mgmt)  |   |  |
 |   |   |   |  |
-|   | [MGMT-to-LAN]  |   |  |
+|   | [MGMT-to-LAN](#mgmt-to-lan)  |   |  |
 |   |   |   |  |
 
 ### Edge01
@@ -46,6 +47,46 @@ set firewall name WAN-to-LAN rule 25 source address 10.0.17.144
 ```
 
 ***
+
+#### LAN-to-WAN
+Default-action drop <br>
+enable-default-log
+
+**Rule 2**
+Allow all
+```
+set firewall name LAN-to-WAN rule 2 action accept
+set firewall name LAN-to-WAN rule 2 description "allows all traffic from the LAN to the WAN"
+```
+
+
+#### WAN-to-DMZ
+**Rule 1**
+Allow established connections
+```
+set firewall name WAN-to-DMZ rule 1 action accept
+set firewall name WAN-to-DMZ rule 1 state established enable
+```
+
+**Rule 10**
+
+#### DMZ-to-WAN
+
+**Rule 1**
+**Rule 10**
+**Rule 15**
+**Rule 20**
+
+#### LAN-to-DMZ
+Default-action drop <br>
+enable-default-log
+
+**Rule 1**
+**Rule 10**
+**Rule 11**
+**Rule 15**
+**Rule 16**
+**Rule 20**
 
 #### DMZ-to-LAN
 Default-action drop <br>
@@ -94,45 +135,6 @@ set firewall name DMZ-to-LAN rule 17 description "Allow ICMP pings to nagios"
 set firewall name DMZ-to-LAN rule 17 destination address 172.16.200.8
 set firewall name DMZ-to-LAN rule 17 protocol icmp
 ```
-
-#### LAN-to-DMZ
-Default-action drop <br>
-enable-default-log
-
-**Rule 1**
-**Rule 10**
-**Rule 11**
-**Rule 15**
-**Rule 16**
-**Rule 20**
-
-##### LAN-to-WAN
-Default-action drop <br>
-enable-default-log
-
-**Rule 2**
-Allow all
-```
-set firewall name LAN-to-WAN rule 2 action accept
-set firewall name LAN-to-WAN rule 2 description "allows all traffic from the LAN to the WAN"
-```
-
-#### DMZ-to-WAN
-
-**Rule 1**
-**Rule 10**
-**Rule 15**
-**Rule 20**
-
-#### WAN-to-DMZ
-**Rule 1**
-Allow established connections
-```
-set firewall name WAN-to-DMZ rule 1 action accept
-set firewall name WAN-to-DMZ rule 1 state established enable
-```
-
-**Rule 10**
 
 ***
 
