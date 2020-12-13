@@ -2,22 +2,40 @@
 | System |  Firewall | Rule Number | Description |
 | -- | -- | -- | -- |
 | [Edge Firewall](Systems#edge-firewall) |  |  |
-|   | [WAN-to-LAN](#wan-to-lan) | 1 | Allow established connections |
+|   | [WAN-to-LAN](#wan-to-lan) |    |  |
+|   |                           | 1  | Allow established connections |
 |   |                           | 25 | Allow rw01 to establish an RDP connection to srv01 |
-|   | [LAN-to-WAN](#lan-to-wan) |   |  |
-|   |                           |   |  |
-|   | [WAN-to-DMZ](#wan-to-dmz) |   |  |
-|   |                           |   |  |
-|   | [DMZ-to-WAN](#dmz-to-wan) |   |  |
-|   |                           |   |  |
-|   | [DMZ-to-LAN](#dmz-to-lan) | 1 | Allow established connections |
-|   |                           |   |  |
-|   | [LAN-to-DMZ](#lan-to-dmz) |   |  |
-|   |                           |   |  |
-|   | [LAN-to-VPN](#lan-to-vpn) |   |  |
-|   |                           |   |  |
-|   | [VPN-to-LAN](#vpn-to-lan) |   |  |
-|   |                           |   |  |
+|   | [LAN-to-WAN](#lan-to-wan) |    |  |
+|   |                           | 2  | Allow all traffic |
+|   | [WAN-to-DMZ](#wan-to-dmz) |    |  |
+|   |                           | 1  | Allow established connections |
+|   |                           | 10 | Allow WAN to access web01 via HTTP  |
+|   | [DMZ-to-WAN](#dmz-to-wan) |    |  |
+|   |                           | 1  | Allow established connections |
+|   |                           | 10 | Allow web01 to connect to Champlain.edu |
+|   |                           | 15 | Allow web01 to update NTP |
+|   |                           | 20 | Allow outbound traffic from Zeek |
+|   | [DMZ-to-LAN](#dmz-to-lan) |    |  |
+|   |                           | 1  | Allow established connections |
+|   |                           | 10 | Allow DMZ to send logs to syslog01 |
+|   |                           | 15 | Allow ICMP pings to srv01 |
+|   |                           | 16 | Allow ICMP pings to syslog01 |
+|   |                           | 17 | Allow ICMP pings to nagios |
+|   |                           | 20 | Allow SSH communication for Nagios |
+|   | [LAN-to-DMZ](#lan-to-dmz) |    |  |
+|   |                           | 1  | Allow established connections |
+|   |                           | 10 | Allow srv01 to ssh to DMZ |
+|   |                           | 11 | Allow ssh sessions from MGMT |
+|   |                           | 15 | Allow LAN to Connect to HTTP on DMZ |
+|   |                           | 16 | Allow LAN to Connect to HTTPS on DMZ |
+|   |                           | 20 | Allow LAN to ICMP to DMZ |
+|   | [LAN-to-VPN](#lan-to-vpn) |    |  |
+|   |                           | 1  | Allow established connections |
+|   | [VPN-to-LAN](#vpn-to-lan) |    |  |
+|   |                           | 10 | Allow SSH from VPN |
+|   |                           | 15 | Allow VPN to connect to Splunk interface |
+|   |                           | 20 | Allow VPN to collect DNS records |
+|   |                           |    |  |
 | [Management Firewall](Systems#management-firewall) |   |   |  |
 |   | [LAN-to-MGMT](#lan-to-mgmt)  |   |  |
 |   |   |   |  |
