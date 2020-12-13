@@ -47,6 +47,7 @@
 #### WAN-to-LAN
 Default-action drop <br>
 enable-default-log  <br>
+
 **Rule 1**
 Allow established connections
 ```
@@ -78,6 +79,7 @@ set firewall name LAN-to-WAN rule 2 action accept
 set firewall name LAN-to-WAN rule 2 description "allows all traffic from the LAN to the WAN"
 ```
 
+***
 
 #### WAN-to-DMZ
 **Rule 1**
@@ -93,7 +95,10 @@ Allow WAN to access web01 via HTTP
 ```
 set firewall name WAN-to-DMZ rule 10 action accept
 set firewall name WAN-to-DMZ rule 10
-`` 
+```
+
+***
+
 #### DMZ-to-WAN
 
 **Rule 1**
@@ -121,6 +126,8 @@ Allow outbound traffic from Zeek
 ```
 set firewall name DMZ-to-WAN rule 20
 ```
+***
+
 #### DMZ-to-LAN
 Default-action drop <br>
 enable-default-log
@@ -169,6 +176,8 @@ set firewall name DMZ-to-LAN rule 17 destination address 172.16.200.8
 set firewall name DMZ-to-LAN rule 17 protocol icmp
 ```
 
+***
+
 #### LAN-to-DMZ
 Default-action drop <br>
 enable-default-log  <br>
@@ -196,6 +205,8 @@ Allow LAN to Connect to HTTPS on DMZ
 **Rule 20**
 Allow LAN to ICMP to DMZ
 
+***
+
 #### LAN-to-VPN
 Default-action drop <br>
 enable-default-log  <br>
@@ -207,6 +218,8 @@ set firewall name LAN-to-VPN rule 1 action accept
 set firewall name LAN-to-VPN rule 1 description "Allow previously established connections"
 set firewall name LAN-to-VPN rule 1 state established enable
 ```
+
+***
 
 #### VPN-to-LAN
 Default-action drop <br>
@@ -220,6 +233,7 @@ Allow VPN to connect to Splunk interface
 
 **Rule 20**
 Allow VPN to collect DNS records
+
 ***
 
 ### FW-MGMT
