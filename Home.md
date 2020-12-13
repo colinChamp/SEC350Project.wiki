@@ -8,6 +8,7 @@ This will allow us to monitor the operational status of all of our connected cli
 
 ***
 ## [[ Network Environment ]]
+[[ Firewall Settings ]]
 > Breakdown of our network configurations.
 
 ### [[ Nagios Install ]]
