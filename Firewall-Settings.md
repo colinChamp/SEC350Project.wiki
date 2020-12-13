@@ -444,7 +444,8 @@ set firewall name LAN-to-MGMT rule 26 destination address 172.16.200.11
 set firewall name LAN-to-MGMT rule 26 destination port 123
 set firewall name LAN-to-MGMT rule 26 protocol udp
 ```
-**Rule 30 **
+
+**Rule 30**
 Allow srv01 to SSH to syslog
 ```
 set firewall name LAN-to-MGMT rule 30 
