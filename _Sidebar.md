@@ -4,8 +4,8 @@
 
 * [[Home]]
 *  Network Environment 
-  * [[ Systems ]]
-  * [[ Firewall Settings ]]
+   * [[ Systems ]]
+   * [[ Firewall Settings ]]
 * [[ Nagios Install ]]
 * [[ Monitoring with Nagios ]]
 * [[ Demonstration ]]
