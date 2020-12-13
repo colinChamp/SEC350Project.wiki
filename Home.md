@@ -7,7 +7,8 @@ For our final project we decided to implement Nagios Core on our environments fo
 This will allow us to monitor the operational status of all of our connected client devices.
 
 ***
-## [[ Network Environment ]]
+## Network Environment 
+[[ Systems ]]
 [[ Firewall Settings ]]
 > Breakdown of our network configurations.
 
