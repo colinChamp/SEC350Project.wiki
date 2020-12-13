@@ -24,8 +24,8 @@
 * **RAM:** 1gb
 * **Processors:** 1
 * **Storage:** 8gb Disks
-> Outwards facing firewall, controls traffic between WAN, DMZ, and LAN.
-
+> VYOS router acting as outwards facing firewall, controls traffic between WAN, DMZ, and LAN. 
+> [Configuration File](https://github.com/colinChamp/SEC350Project/blob/master/edge01-jaredCFG)
 ### Web Server
 * **Hostname:** web01-(yourname)
 * **Operating System:** CentOS 7 (64-bit)
@@ -65,6 +65,7 @@
 * **Processors:** 1
 * **Storage:** 8gb Disks
 > Management firewall, controls traffic between LAN and MGMT.
+> [Configuration File](https://github.com/colinChamp/SEC350Project/blob/master/fw-mgmt-jaredCFG)
 
 ### System Logs
 * **Hostname:** syslog01-(yourname)
