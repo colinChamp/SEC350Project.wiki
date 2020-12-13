@@ -162,3 +162,5 @@ define service{
 #### Firewall config
 * In the case of our install nagios traffic is crossing the mgmt firewall
 * By default communication will be blocked, to fix this add port 12489 on tcp_udp both ways
+
+# Full Firewall Config
