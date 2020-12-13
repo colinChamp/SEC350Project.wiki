@@ -45,7 +45,7 @@
 * **Processors:** 2
 * **Storage:** 32gb Disks
 > Windows server that acts as the domain controller for the other windows client. This is also the DNS server for the environment.
-
+![image](https://user-images.githubusercontent.com/47866693/102020425-28b73600-3d47-11eb-88d4-8a65c2dda694.png)
 ### Windows Client
 * **Hostname:** btv01-(yourname)
 * **Operating System:** Microsoft Windows 10 (64-bit)
