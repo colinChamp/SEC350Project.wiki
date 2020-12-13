@@ -37,10 +37,23 @@
 |   |                           | 20 | Allow VPN to collect DNS records |
 |   |                           |    |  |
 | [Management Firewall](Systems#management-firewall) |   |   |  |
-|   | [LAN-to-MGMT](#lan-to-mgmt)  |   |  |
-|   |   |   |  |
-|   | [MGMT-to-LAN](#mgmt-to-lan)  |   |  |
-|   |   |   |  |
+|   | [MGMT-to-LAN](#mgmt-to-lan)  |    |  |
+|   |                              |  1 | Allow established connections |
+|   | [LAN-to-MGMT](#lan-to-mgmt)  |    |  |
+|   |                              |  1 | Allow established connections |
+|   |                              | 10 | Allow systems to deliver logs to syslog01 |
+|   |                              | 11 | Allow Windows systems to deliver logs to splunk via TCP|
+|   |                              | 15 | Allow srv01 to connect to the Splunk interface on syslog01 |
+|   |                              | 16 | Allow VPN to connect to the Splunk interface on syslog01 |
+|   |                              | 20 | Allow ICMP to syslog01 |
+|   |                              | 21 | Allow ICMP to Nagios |
+|   |                              | 25 | Allow NTP to syslog01 for time sync |
+|   |                              | 30 | Allow srv01 to SSH to syslog01 |
+|   |                              | 31 | Allow srv01 to SSH to Nagios |
+|   |                              | 32 | Allow DMZ to SSH to Nagios |
+|   |                              | 35 | Allow srv01 to connect to the Nagios Web interface |
+|   |                              | 40 | NSClinet port for Nagios to monitor Windows |
+|   |                              |  |  |
 
 ### Edge01
 
