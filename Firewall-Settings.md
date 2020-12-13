@@ -435,6 +435,9 @@ set firewall name LAN-to-MGMT rule 25 destination address 172.16.200.10
 set firewall name LAN-to-MGMT rule 25 destination port 123
 set firewall name LAN-to-MGMT rule 25 protocol udp
 ```
+**Rule 26**
+Allow NTP to ca for time sync
+```
 set firewall name LAN-to-MGMT rule 26 action accept
 set firewall name LAN-to-MGMT rule 26 description "Allow NTP to ca for time sync"
 set firewall name LAN-to-MGMT rule 26 destination address 172.16.200.11
@@ -442,65 +445,50 @@ set firewall name LAN-to-MGMT rule 26 destination port 123
 set firewall name LAN-to-MGMT rule 26 protocol udp
 ```
 **Rule 30 **
+Allow srv01 to SSH to syslog
 ```
-set firewall name LAN-to-MGMT rule 
-        rule 30 {
-            action accept
-            description "Allow srv01 to SSH to syslog"
-            destination {
-                address 172.16.200.10
-                port 22
-            }
-            protocol tcp
-            source {
-                address 172.16.150.5
+set firewall name LAN-to-MGMT rule 30 
+set firewall name LAN-to-MGMT rule 30 action accept
+set firewall name LAN-to-MGMT rule 30 description "Allow srv01 to SSH to syslog"
+set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 30 destination port 22
+set firewall name LAN-to-MGMT rule 30 protocol tcp
+set firewall name LAN-to-MGMT rule 30 source address 172.16.150.5
 ```
 **Rule 31**
+Allow srv01 to SSH to nagios
 ```
-        rule 31 {
-            action accept
-            description "Allow srv01 to SSH to nagios"
-            destination {
-                address 172.16.200.8
-                port 2022
-            }
-            protocol tcp
-            source {
-                address 172.16.150.5
+set firewall name LAN-to-MGMT rule 31 action accept
+set firewall name LAN-to-MGMT rule 31 description "Allow srv01 to SSH to nagios"
+set firewall name LAN-to-MGMT rule 31 destination address 172.16.200.8
+set firewall name LAN-to-MGMT rule 31 destination port 2022
+set firewall name LAN-to-MGMT rule 31 protocol tcp
+set firewall name LAN-to-MGMT rule 31 source address 172.16.150.5
 ```
 
 **Rule 32**
+Allow ssh connection from DMZ for Nagios
 ```
-set firewall name LAN-to-MGMT rule 
-        rule 32 {
-            action accept
-            description "Allow ssh connection from DMZ for Nagios"
-            destination {
-                address 172.16.200.8
-                port 22
-            }
-            protocol tcp
+set firewall name LAN-to-MGMT rule 32 action accept
+set firewall name LAN-to-MGMT rule 32 description "Allow ssh connection from DMZ for Nagios"
+set firewall name LAN-to-MGMT rule 32 destination address 172.16.200.8
+set firewall name LAN-to-MGMT rule 32 destination port 22
+set firewall name LAN-to-MGMT rule 32 protocol tcp
 ```
 **Rule 35**
+Allow srv01 to connect to the nagios web client
 ```
-        rule 35 {
-            action accept
-            description "Allow srv01 to connect to the nagios web client"
-            destination {
-                address 172.16.200.8
-                port 80
-            }
-            protocol tcp
-            source {
-                address 172.16.150.5
+set firewall name LAN-to-MGMT rule 35 action accept
+set firewall name LAN-to-MGMT rule 35 description "Allow srv01 to connect to the nagios web client"
+set firewall name LAN-to-MGMT rule 35 destination address 172.16.200.8
+set firewall name LAN-to-MGMT rule 35 destination port 80
+set firewall name LAN-to-MGMT rule 35 protocol tcp
+set firewall name LAN-to-MGMT rule 35 source address 172.16.150.5
 ```
 **Rule 40**
+NSClinet port for Nagios to monitor Windows
 ```
-set firewall name LAN-to-MGMT rule 
-        rule 40 {
-            action accept
-            destination {
-                port 12489
-            }
-            protocol tcp_udp
+set firewall name LAN-to-MGMT rule 40 action accept
+set firewall name LAN-to-MGMT rule 40 destination port 12489
+set firewall name LAN-to-MGMT rule 40 protocol tcp_udp
 ```
