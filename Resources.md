@@ -1,2 +1,3 @@
-* https://medium.com/velociraptor-ir/digging-into-the-system-resource-usage-monitor-srum-afbadb1a375
-* https://www.velocidex.com/docs/getting-started/triaging/
+* https://library.nagios.com/library/products/nagios-core/documentation/nagios-core-installing-on-centos-7/
+* https://library.nagios.com/library/products/nagios-core/documentation/nagios-ports-protocols/
+* https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/quickstart.html
