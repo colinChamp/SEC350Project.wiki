@@ -80,7 +80,7 @@
 * **Hostname:** nagios-(yourname)
 * **Operating System:** centOS 7 (64-bit)
 * **Network:** MGMT
-* **IP Address:** 172.16.150.14
+* **IP Address:** 172.16.200.8
 * **RAM:** 2gb
 * **Processors** 1
 * **Storage:** 2, 16gb Disks
