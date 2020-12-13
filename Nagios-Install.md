@@ -1,6 +1,6 @@
 # Nagios Installation Process
 
-### System: [Nagios](https://github.com/colinChamp/SEC350Project/wiki/Network-Environment#nagios-host)
+### System: [Nagios](systems#nagios-host)
 
 
 This system was previously used as a certificate authority for our environments.
