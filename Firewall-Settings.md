@@ -46,7 +46,7 @@
 
 #### WAN-to-LAN
 Default-action drop <br>
-enable-default-log
+enable-default-log  <br>
 **Rule 1**
 Allow established connections
 ```
@@ -54,6 +54,7 @@ set firewall name WAN-to-LAN rule 1 action accept
 set firewall name WAN-to-LAN rule 1 description "Allow previously established connections"
 set firewall name WAN-to-LAN rule 1 state established enable
 ```
+
 **Rule 25**
 Allow rw01 to establish an RDP connection to srv01
 ```
@@ -68,7 +69,7 @@ set firewall name WAN-to-LAN rule 25 source address 10.0.17.144
 
 #### LAN-to-WAN
 Default-action drop <br>
-enable-default-log
+enable-default-log  <br>
 
 **Rule 2**
 Allow all
@@ -83,29 +84,43 @@ set firewall name LAN-to-WAN rule 2 description "allows all traffic from the LAN
 Allow established connections
 ```
 set firewall name WAN-to-DMZ rule 1 action accept
+set firewall name WAN-to-DMZ rule 1 description "Allow previously established connections"
 set firewall name WAN-to-DMZ rule 1 state established enable
 ```
 
 **Rule 10**
-
+Allow WAN to access web01 via HTTP
+```
+set firewall name WAN-to-DMZ rule 10 action accept
+set firewall name WAN-to-DMZ rule 10
+`` 
 #### DMZ-to-WAN
 
 **Rule 1**
+Allow established connections
+```
+set firewall name DMZ-to-WAN rule 1 action accept
+set firewall name DMZ-to-WAN rule 1 description "Allow previously established connections"
+set firewall name DMZ-to-WAN rule 1 state established enable
+```
+
 **Rule 10**
+Allow web01 to connect to Champlain.edu
+```
+set firewall name DMZ-to-WAN rule 10
+```
+
 **Rule 15**
+Allow web01 to update NTP
+```
+set firewall name DMZ-to-WAN rule 15
+```
+
 **Rule 20**
-
-#### LAN-to-DMZ
-Default-action drop <br>
-enable-default-log
-
-**Rule 1**
-**Rule 10**
-**Rule 11**
-**Rule 15**
-**Rule 16**
-**Rule 20**
-
+Allow outbound traffic from Zeek
+```
+set firewall name DMZ-to-WAN rule 20
+```
 #### DMZ-to-LAN
 Default-action drop <br>
 enable-default-log
@@ -154,6 +169,57 @@ set firewall name DMZ-to-LAN rule 17 destination address 172.16.200.8
 set firewall name DMZ-to-LAN rule 17 protocol icmp
 ```
 
+#### LAN-to-DMZ
+Default-action drop <br>
+enable-default-log  <br>
+
+**Rule 1**
+Allow established connections
+```
+set firewall name LAN-to-DMZ rule 1 action accept
+set firewall name LAN-to-DMZ rule 1 description "Allow previously established connections"
+set firewall name LAN-to-DMZ rule 1 state established enable
+```
+
+**Rule 10**
+Allow srv01 to ssh to DMZ
+
+**Rule 11**
+Allow ssh sessions from MGMT
+
+**Rule 15**
+Allow LAN to Connect to HTTP on DMZ
+
+**Rule 16**
+Allow LAN to Connect to HTTPS on DMZ
+
+**Rule 20**
+Allow LAN to ICMP to DMZ
+
+#### LAN-to-VPN
+Default-action drop <br>
+enable-default-log  <br>
+
+**Rule 1**
+Allow established connections
+```
+set firewall name LAN-to-VPN rule 1 action accept
+set firewall name LAN-to-VPN rule 1 description "Allow previously established connections"
+set firewall name LAN-to-VPN rule 1 state established enable
+```
+
+#### VPN-to-LAN
+Default-action drop <br>
+enable-default-log  <br>
+
+**Rule 10**
+Allow SSH from VPN
+
+**Rule 15**
+Allow VPN to connect to Splunk interface
+
+**Rule 20**
+Allow VPN to collect DNS records
 ***
 
 ### FW-MGMT
