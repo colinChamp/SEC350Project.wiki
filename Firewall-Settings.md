@@ -28,7 +28,7 @@
 |   |                           | 11 | Allow ssh sessions from MGMT |
 |   |                           | 15 | Allow LAN to Connect to HTTP on DMZ |
 |   |                           | 16 | Allow LAN to Connect to HTTPS on DMZ |
-|   |                           | 20 | Allow LAN to ICMP to DMZ |
+|   |                           | 20 | Allow ICMP pings to DMZ |
 |   | [LAN-to-VPN](#lan-to-vpn) |    |  |
 |   |                           | 1  | Allow established connections |
 |   | [VPN-to-LAN](#vpn-to-lan) |    |  |
@@ -216,7 +216,7 @@ Allow LAN to Connect to HTTP on DMZ
 Allow LAN to Connect to HTTPS on DMZ
 
 **Rule 20**
-Allow LAN to ICMP to DMZ
+Allow ICMP pings to DMZ
 
 ***
 
