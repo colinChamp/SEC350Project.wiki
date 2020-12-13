@@ -4,13 +4,23 @@
 | [Edge Firewall](Systems#edge-firewall) | [WAN-to-LAN](#wan-to-lan)  |  1 | Allow established connections |
 |   |   | 25 | Allow rw01 to establish an RDP connection to srv01 |
 |   | [LAN-to-WAN] |   |  |
+|   |   |   |  |
+|   | [WAN-to-DMZ] |   |  |
+|   |   |   |  |
+|   | [DMZ-to-WAN] |   |  |
+|   |   |   |  |
 |   | [DMZ-to-LAN](#dmz-to-lan)  |  1 | Allow established connections |
 |   |   |   |  |
 |   | [LAN-to-DMZ] |   |  |
 |   |   |   |  |
+|   | [LAN-to-VPN] |   |  |
 |   |   |   |  |
+|   | [VPN-to-LAN]  |   |  |
 |   |   |   |  |
 | [Management Firewall](Systems#management-firewall) |   |   |  |
+|   | [LAN-to-MGMT]  |   |  |
+|   |   |   |  |
+|   | [MGMT-to-LAN]  |   |  |
 |   |   |   |  |
 
 ### Edge01
