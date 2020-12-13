@@ -2,7 +2,7 @@ To begin monitoring clients with Nagios config files need to be created for each
 For this example we will start monitoring our webserver in the DMZ segment of our network.
 
 # Creating a custom config
-### System: [Nagios](https://github.com/colinChamp/SEC350Project/wiki/Network-Environment#nagios-host)
+### System: [Nagios](systems#nagios-host)
 #### Creating the file
 * All custom config files need to be located in `/usr/local/nagios/etc/objects/`
 * First, create a file with the name of the client: ` vim web01-colin.cfg `
