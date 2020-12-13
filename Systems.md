@@ -97,7 +97,4 @@
 > Does zeek things.
 
 
-## Firewall Rules
-#### Edge01
 
-#### FW-MGMT
