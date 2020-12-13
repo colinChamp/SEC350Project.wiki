@@ -3,7 +3,9 @@
 **December, 2020**
 
 * [[Home]]
-* [[ Network Environment ]]
+*  Network Environment 
+  * [[ Systems ]]
+  * [[ Firewall Settings ]]
 * [[ Nagios Install ]]
 * [[ Monitoring with Nagios ]]
 * [[ Demonstration ]]
