@@ -35,11 +35,11 @@
 |   |                           | 10 | Allow SSH from VPN |
 |   |                           | 15 | Allow VPN to connect to Splunk interface |
 |   |                           | 20 | Allow VPN to collect DNS records |
+|   | [DMZ-to-VPN](#dmz-to-vpn) |    |  |
+|   |                           |  1 | Allow established connections |
 |   | [VPN-to-DMZ](#vpn-to-dmz) |    |  |
 |   |                           | 10 | Allow ssh to DMZ |
 |   |                           | 15 | Allow the VPN zone to connect to the webserver in the DMZ |
-|   | [DMZ-to-VPN](#dmz-to-vpn) |    |  |
-|   |                           |  1 | Allow established connections |
 | [Management Firewall](Systems#management-firewall) |   |   |  |
 |   | [MGMT-to-LAN](#mgmt-to-lan)  |    |  |
 |   |                              |  1 | Allow established connections |
@@ -316,6 +316,40 @@ set firewall name VPN-to-LAN rule 20 destination port 53
 set firewall name VPN-to-LAN rule 20 protocol udp
 
 ***
+#### DMZ-to-VPN
+Default-action drop <br>
+enable-default-log  <br>
+
+**Rule 1**
+Allow established connections
+```
+set firewall name DMZ-to-VPN rule 1 action accept
+set firewall name DMZ-to-VPN rule 1 description "Allow previously established connections"
+set firewall name DMZ-to-VPN rule 1 state established enable
+```
+
+***
+#### VPN-to-DMZ
+Default-action drop <br>
+enable-default-log  <br>
+
+**Rule 10**
+```
+set firewall name VPN-to-DMZ rule 10 action accept
+set firewall name VPN-to-DMZ rule 10 description "Allow ssh from VPN"
+set firewall name VPN-to-DMZ rule 10 destination port 22
+set firewall name VPN-to-DMZ rule 10 protocol tcp
+```
+**Rule 15**
+```
+set firewall name VPN-to-DMZ rule 15 action accept
+set firewall name VPN-to-DMZ rule 15 description "Allow the VPN zone to connect to the webserver in the DMZ"
+set firewall name VPN-to-DMZ rule 15 destination port 80
+set firewall name VPN-to-DMZ rule 15 protocol tcp
+```
+
+***
+
 
 ### FW-MGMT
 #### MGMT-to-LAN
