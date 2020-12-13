@@ -1,3 +1,5 @@
+Full VYOS config files for edge01 can be found [here](https://github.com/colinChamp/SEC350Project/blob/master/edge01-jaredCFG) and Management config can be found [here](https://github.com/colinChamp/SEC350Project/blob/master/fw-mgmt-jaredCFG) 
+
 ## Firewall Rules
 | System |  Firewall | Rule Number | Description |
 | -- | -- | -- | -- |
